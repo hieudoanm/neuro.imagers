@@ -2,8 +2,7 @@
 
 neuro.imagers versions everything it produces:
 
-- **Datasets** — imported recordings and derived data, versioned as they
-  change.
+- **Datasets** — imported recordings and derived data, versioned as they change.
 - **Experiments** — a named collection of pipelines and runs.
 - **Analysis runs** — one execution of a pipeline, with progress, status, and
   cancellation.

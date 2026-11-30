@@ -1,8 +1,8 @@
 # Pipelines
 
-Processing in neuro.imagers is expressed as **reproducible JSON pipeline chains** —
-an ordered list of steps that can be filtered, artifact-rejected, epoched, and
-more, then re-run identically on new data.
+Processing in neuro.imagers is expressed as **reproducible JSON pipeline
+chains** — an ordered list of steps that can be filtered, artifact-rejected,
+epoched, and more, then re-run identically on new data.
 
 ## Properties
 

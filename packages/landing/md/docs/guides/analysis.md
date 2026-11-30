@@ -8,10 +8,11 @@
 3. **Build a pipeline** — chain steps such as filtering, bad-channel detection,
    re-referencing (average/CAR/mastoid/median/robust/Laplacian), baseline
    correction, event-locked epoching with ERP, artifact rejection, and FastICA.
-4. **Run** — start the analysis; progress is reported in the UI and the run
-   can be cancelled.
+4. **Run** — start the analysis; progress is reported in the UI and the run can
+   be cancelled.
 5. **Export** — save artifacts or export results from the workspace or the
    `neuro` CLI.
 
 See [pipelines](../concepts/pipelines.md) for how chains are represented and
-[datasets and provenance](../concepts/datasets-and-provenance.md) for versioning.
+[datasets and provenance](../concepts/datasets-and-provenance.md) for
+versioning.

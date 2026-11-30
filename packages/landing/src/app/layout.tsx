@@ -22,6 +22,7 @@ const NAV_LINKS = [
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Install', href: '#install' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Posts', href: '/posts/' },
   { label: 'Downloads', href: '/downloads/' },
 ];
 
