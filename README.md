@@ -1,9 +1,8 @@
 # neuro.imagers
 
-[![CI](https://github.com/hieudoanm/neuro.imagers/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/neuro.imagers/actions/workflows/ci.yaml?branch=master)  [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/neuro.imagers/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/neuro.imagers/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `eeg`, `neuroimaging`, `meg`, `mri`, `tauri`, `rust`
-
 
 Neuro Imagers is a local-first desktop workspace for EEG, MEG, and MRI research data. It has no server dependency: the React interface runs inside Tauri and calls typed Rust commands directly. All computation and persistence stay on the local filesystem.
 
@@ -135,6 +134,14 @@ pnpm test:e2e
 
 The static marketing site lives in `packages/landing` (no build step,
 deployed to GitHub Pages): <https://hieudoanm.github.io/neuro.imagers/>
+
+## Contributing
+
+Neuro Imagers is local-only by design — do not add an API server, database,
+cloud storage, auth service, or remote telemetry; the frontend talks to Rust
+through Tauri commands. See [`AGENTS.md`](AGENTS.md) for the product boundary
+and verification commands, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+workflow.
 
 ## License
 
