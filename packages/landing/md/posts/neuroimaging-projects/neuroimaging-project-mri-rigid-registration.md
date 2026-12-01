@@ -5,6 +5,7 @@ description:
   landscape.'
 date: '2026-11-30'
 order: 45
+series: 'MRI'
 tags: [mri, registration, ssd, preprocessing]
 ---
 

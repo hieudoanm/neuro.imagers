@@ -5,6 +5,7 @@ description:
   blink.'
 date: '2026-11-30'
 order: 32
+series: 'ERP'
 tags: [attention, erp, rsvp, behavior]
 ---
 

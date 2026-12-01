@@ -6,6 +6,7 @@ description:
   analysis.'
 date: '2026-11-30'
 order: 9
+series: 'MEG'
 tags: [meg, source-localization, dipole, forward-model]
 ---
 

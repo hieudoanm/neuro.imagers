@@ -3,6 +3,7 @@ title: 'Go/No-Go: The Brain's Brake Pedal'
 description: 'N2/P3 response-inhibition ERPs in a synthetic go/no-go task — correct withhold vs commission error.'
 date: '2026-11-30'
 order: 31
+series: 'ERP'
 tags: [erp, eeg, inhibition, n2, p3]
 ---
 

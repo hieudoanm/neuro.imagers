@@ -3,6 +3,7 @@ title: 'K-Complex Detection: Sleep's Big Slow Wave'
 description: 'Detect injected K-complexes in synthetic NREM EEG with boxcar smoothing, adaptive thresholding, and a refractory period — 5/5 recall, 0 false positives.'
 date: '2026-11-30'
 order: 20
+series: 'EEG'
 tags: [eeg, sleep, k-complex, event-detection, nrem]
 ---
 

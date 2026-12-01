@@ -5,6 +5,7 @@ description:
   proportionally less.'
 date: '2026-11-30'
 order: 41
+series: 'fMRI'
 tags: [fmri, adaptation, repetition-suppression, voxels]
 ---
 

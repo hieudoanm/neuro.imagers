@@ -5,6 +5,7 @@ description:
   false positives.'
 date: '2026-11-30'
 order: 34
+series: 'EEG'
 tags: [eeg, epilepsy, spike-detection, clinical]
 ---
 

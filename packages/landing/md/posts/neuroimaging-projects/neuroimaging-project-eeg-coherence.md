@@ -6,6 +6,7 @@ description:
   volume-conduction caveats.'
 date: '2026-11-30'
 order: 14
+series: 'EEG'
 tags: [eeg, coherence, connectivity, frequency-domain]
 ---
 

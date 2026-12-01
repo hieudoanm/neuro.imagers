@@ -6,6 +6,7 @@ description:
   markers.'
 date: '2026-11-30'
 order: 26
+series: 'fNIRS'
 tags: [fnirs, workload, n-back, prefrontal, hemodynamics]
 ---
 

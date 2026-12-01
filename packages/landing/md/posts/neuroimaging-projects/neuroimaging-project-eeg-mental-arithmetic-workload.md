@@ -8,6 +8,7 @@ description:
   evaluation.'
 date: '2026-11-30'
 order: 3
+series: 'EEG'
 tags: [eeg, cognitive-workload, classification, physionet]
 ---
 

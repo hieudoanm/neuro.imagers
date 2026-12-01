@@ -6,6 +6,7 @@ description:
   inhibition.'
 date: '2026-11-30'
 order: 24
+series: 'EEG'
 tags: [eeg, beta, motor, erd, ers]
 ---
 

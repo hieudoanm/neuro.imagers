@@ -3,6 +3,7 @@ title: 'fNIRS Frontal Asymmetry: Approach vs Withdrawal'
 description: 'Simulated emotional-image trials over homologous prefrontal channels: approach shows +0.66 asymmetry, withdrawal -0.54, t=17.7 — the hemodynamic correlate of Davidson's model.'
 date: '2026-11-30'
 order: 25
+series: 'fNIRS'
 tags: [fnirs, emotion, asymmetry, prefrontal, affect]
 ---
 

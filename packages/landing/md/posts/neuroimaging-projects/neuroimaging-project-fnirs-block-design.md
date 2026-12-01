@@ -5,6 +5,7 @@ description:
   fit a GLM design matrix — the full spectroscopy pipeline in Rust.'
 date: '2026-11-30'
 order: 8
+series: 'fNIRS'
 tags: [fnirs, beer-lambert, glm, hemodynamics]
 ---
 

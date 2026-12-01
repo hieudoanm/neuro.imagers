@@ -5,6 +5,7 @@ description:
   cortex mapping.'
 date: '2026-11-30'
 order: 37
+series: 'MEG'
 tags: [meg, sef, somatosensory, evoked]
 ---
 

@@ -3,6 +3,7 @@ title: 'fMRI Group Analysis: One-Sample t-Test Across Subjects'
 description: 'Simulate 12 subjects' beta maps and run one-sample t-tests — visual region t=8+ significant, control region clean, demonstrating population inference basics.'
 date: '2026-11-30'
 order: 30
+series: 'fMRI'
 tags: [fmri, group-analysis, statistics, t-test, population]
 ---
 

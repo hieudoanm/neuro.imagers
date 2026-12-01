@@ -5,6 +5,7 @@ description:
   identification across 24 subjects using 384-dimensional contrast fingerprints.'
 date: '2026-11-30'
 order: 7
+series: 'fMRI'
 tags: [fmri, fingerprinting, identification, brainomics]
 ---
 

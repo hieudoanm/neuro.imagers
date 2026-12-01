@@ -6,6 +6,7 @@ description:
   hand-rolled EDF parser, mu/beta band power, centroid + LDA classifiers.'
 date: '2026-11-30'
 order: 2
+series: 'EEG'
 tags: [eeg, motor-imagery, bci, classification, physionet]
 ---
 

@@ -5,6 +5,7 @@ description:
   error over 400 voxels.'
 date: '2026-11-30'
 order: 38
+series: 'fMRI'
 tags: [fmri, retinotopy, vision, mapping]
 ---
 

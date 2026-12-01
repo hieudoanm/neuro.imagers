@@ -6,6 +6,7 @@ description:
   correction.'
 date: '2026-11-30'
 order: 27
+series: 'MRI'
 tags: [mri, bias-field, preprocessing, segmentation]
 ---
 

@@ -3,6 +3,7 @@ title: 'ERN: The Brain's Error Alarm'
 description: 'Response-locked ERPs for correct vs error trials: the error-related negativity emerges at ~60 ms post-response with a late error positivity — the electrophysiology of oops.'
 date: '2026-11-30'
 order: 22
+series: 'ERP'
 tags: [eeg, erp, ern, error-monitoring, acc]
 ---
 

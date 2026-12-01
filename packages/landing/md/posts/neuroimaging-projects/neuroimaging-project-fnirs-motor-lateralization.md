@@ -4,6 +4,7 @@ description:
   'Contralateral HbO bias ~0.36 for left- vs right-hand tapping blocks.'
 date: '2026-11-30'
 order: 43
+series: 'fNIRS'
 tags: [fnirs, motor, lateralization, hemisphere]
 ---
 

@@ -6,6 +6,7 @@ description:
   compute information transfer rate.'
 date: '2026-11-30'
 order: 4
+series: 'EEG'
 tags: [eeg, ssvep, bci, single-trial]
 ---
 

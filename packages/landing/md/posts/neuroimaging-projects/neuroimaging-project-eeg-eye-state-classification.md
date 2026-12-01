@@ -5,6 +5,7 @@ description:
   parsing, band-power features, and logistic regression, all in Rust.'
 date: '2026-11-30'
 order: 1
+series: 'EEG'
 tags: [eeg, classification, machine-learning, uci-dataset]
 ---
 

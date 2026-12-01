@@ -6,6 +6,7 @@ description:
   suppression.'
 date: '2026-11-30'
 order: 5
+series: 'EEG'
 tags: [eeg, artifact-removal, adaptive-filtering, nlms]
 ---
 

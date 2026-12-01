@@ -6,6 +6,7 @@ description:
   priors matter.'
 date: '2026-11-30'
 order: 17
+series: 'MRI'
 tags: [mri, segmentation, gmm, em-algorithm, structural]
 ---
 

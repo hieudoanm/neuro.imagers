@@ -4,6 +4,7 @@ description:
   'Threshold + connected-component skull stripping: Dice 0.854, recall 0.998.'
 date: '2026-11-30'
 order: 46
+series: 'MRI'
 tags: [mri, skull-strip, segmentation, preprocessing]
 ---
 

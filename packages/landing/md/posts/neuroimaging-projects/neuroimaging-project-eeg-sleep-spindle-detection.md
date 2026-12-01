@@ -5,6 +5,7 @@ description:
   rectify-and-smooth envelope, median+MAD thresholding, and AASM-style scoring.'
 date: '2026-11-30'
 order: 10
+series: 'EEG'
 tags: [eeg, sleep, spindles, event-detection, sigma]
 ---
 

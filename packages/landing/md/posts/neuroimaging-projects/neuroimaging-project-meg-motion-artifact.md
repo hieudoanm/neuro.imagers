@@ -5,6 +5,7 @@ description:
   jumps across 32 sensors.'
 date: '2026-11-30'
 order: 50
+series: 'MEG'
 tags: [meg, motion-artifact, preprocessing, detection]
 ---
 

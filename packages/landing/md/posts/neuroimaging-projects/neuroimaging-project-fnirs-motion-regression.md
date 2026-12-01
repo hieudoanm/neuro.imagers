@@ -6,6 +6,7 @@ description:
   MAD-based despiking.'
 date: '2026-11-30'
 order: 15
+series: 'fNIRS'
 tags: [fnirs, motion-artifact, regression, hemodynamics]
 ---
 

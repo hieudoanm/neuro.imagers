@@ -3,6 +3,7 @@ title: 'LRP: The Brain's Get-Ready Signal'
 description: 'Lateralized readiness potential from simulated left/right button presses — contralateral-minus-ipsilateral difference wave shows -2.6 units of pre-movement negativity.'
 date: '2026-11-30'
 order: 23
+series: 'ERP'
 tags: [eeg, erp, lrp, motor-preparation, bci]
 ---
 

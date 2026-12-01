@@ -6,6 +6,7 @@ description:
   logistic regression, confusion matrix.'
 date: '2026-11-30'
 order: 6
+series: 'fMRI'
 tags: [fmri, nifti, decoding, machine-learning, brainomics]
 ---
 

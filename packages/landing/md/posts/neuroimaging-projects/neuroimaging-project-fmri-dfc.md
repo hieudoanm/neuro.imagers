@@ -5,6 +5,7 @@ description:
   network states.'
 date: '2026-11-30'
 order: 39
+series: 'fMRI'
 tags: [fmri, connectivity, dynamic-fc, resting-state]
 ---
 

@@ -4,6 +4,7 @@ description:
   'Brute-force 3-D grid search localizes a synthetic dipole within 2.3 units.'
 date: '2026-11-30'
 order: 47
+series: 'EEG'
 tags: [eeg, source-localization, dipole, inverse-problem]
 ---
 

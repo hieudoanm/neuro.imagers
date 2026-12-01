@@ -6,6 +6,7 @@ description:
   uncoupled control.'
 date: '2026-11-30'
 order: 29
+series: 'EEG'
 tags: [eeg, pac, theta, gamma, cross-frequency]
 ---
 

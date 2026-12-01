@@ -5,6 +5,7 @@ description:
   estimate improves from 2.23 to 1.87 (true 2.0) and t-statistic doubles.'
 date: '2026-11-30'
 order: 28
+series: 'fMRI'
 tags: [fmri, noise, physiological, glm, preprocessing]
 ---
 

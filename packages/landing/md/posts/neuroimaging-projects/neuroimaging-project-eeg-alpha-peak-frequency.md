@@ -3,6 +3,7 @@ title: 'Alpha Peak Frequency: Finding the Individual's Rhythm'
 description: 'Estimate individual alpha peak frequency from synthetic EEG spectra — spectral centroid over 8-13 Hz recovers 10.49 Hz vs true 10.5 where raw argmax fails.'
 date: '2026-11-30'
 order: 18
+series: 'EEG'
 tags: [eeg, alpha, peak-frequency, spectral-estimation]
 ---
 

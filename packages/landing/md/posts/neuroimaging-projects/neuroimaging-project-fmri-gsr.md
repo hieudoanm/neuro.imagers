@@ -5,6 +5,7 @@ description:
   regions.'
 date: '2026-11-30'
 order: 40
+series: 'fMRI'
 tags: [fmri, preprocessing, glm, global-signal]
 ---
 

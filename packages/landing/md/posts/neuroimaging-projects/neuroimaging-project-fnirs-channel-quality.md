@@ -5,6 +5,7 @@ description:
   ones.'
 date: '2026-11-30'
 order: 42
+series: 'fNIRS'
 tags: [fnirs, qc, preprocessing, signal-quality]
 ---
 

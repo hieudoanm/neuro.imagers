@@ -4,6 +4,7 @@ description:
   'Slow-band power comparison between N2-like and N3-like synthetic sleep EEG.'
 date: '2026-11-30'
 order: 33
+series: 'EEG'
 tags: [eeg, sleep, n3, slow-waves, delta]
 ---
 

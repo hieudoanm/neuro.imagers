@@ -3,6 +3,7 @@ title: 'N400: The Brain's Semantic Alarm'
 description: 'Synthetic sentence-final word ERPs: expected vs anomalous endings differ by ~2.1 units in the 300-500 ms window, while the early sensory complex stays matched.'
 date: '2026-11-30'
 order: 19
+series: 'ERP'
 tags: [eeg, erp, n400, semantics, psycholinguistics]
 ---
 

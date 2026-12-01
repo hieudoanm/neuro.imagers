@@ -6,6 +6,7 @@ description:
   target-minus-standard difference wave.'
 date: '2026-11-30'
 order: 16
+series: 'MEG'
 tags: [meg, erp, n100m, auditory, sensor-space]
 ---
 

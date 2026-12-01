@@ -43,9 +43,13 @@ const PostPage = async ({ params }: PostPageProps): Promise<JSX.Element> => {
   const post = getPost(slug);
   if (!post) notFound();
   const posts = getPosts();
-  const idx = posts.findIndex((p) => p.slug === post.slug);
-  const previous = idx > 0 ? posts[idx - 1] : undefined;
-  const next = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : undefined;
+  const seriesPosts = post.series
+    ? posts.filter((p) => p.series === post.series)
+    : posts;
+  const idx = seriesPosts.findIndex((p) => p.slug === post.slug);
+  const previous = idx > 0 ? seriesPosts[idx - 1] : undefined;
+  const next =
+    idx >= 0 && idx < seriesPosts.length - 1 ? seriesPosts[idx + 1] : undefined;
 
   return (
     <>
@@ -69,6 +73,15 @@ const PostPage = async ({ params }: PostPageProps): Promise<JSX.Element> => {
             <p className="text-base-content/60 mt-2 max-w-3xl text-sm">
               {post.description}
             </p>
+          )}
+          {post.series && (
+            <div className="mt-3">
+              <Link
+                href="/posts/"
+                className="border-primary/40 text-primary rounded-md border px-1.5 py-0.5 text-xs hover:underline">
+                {post.series} series
+              </Link>
+            </div>
           )}
           {post.tags.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-2">
@@ -94,7 +107,9 @@ const PostPage = async ({ params }: PostPageProps): Promise<JSX.Element> => {
               className="border-base-300 group flex items-center gap-2 rounded-lg border px-4 py-2 text-sm">
               <span aria-hidden="true">←</span>
               <span className="flex flex-col">
-                <span className="text-base-content/50 text-xs">Previous</span>
+                <span className="text-base-content/50 text-xs">
+                  Previous{post.series ? ` · ${post.series}` : ''}
+                </span>
                 <span className="font-medium">{previous.title}</span>
               </span>
             </Link>
@@ -106,7 +121,9 @@ const PostPage = async ({ params }: PostPageProps): Promise<JSX.Element> => {
               href={`/posts/${next.slug}/`}
               className="border-base-300 group ml-auto flex items-center justify-end gap-2 rounded-lg border px-4 py-2 text-sm">
               <span className="flex flex-col items-end">
-                <span className="text-base-content/50 text-xs">Next</span>
+                <span className="text-base-content/50 text-xs">
+                  Next{post.series ? ` · ${post.series}` : ''}
+                </span>
                 <span className="font-medium">{next.title}</span>
               </span>
               <span aria-hidden="true">→</span>

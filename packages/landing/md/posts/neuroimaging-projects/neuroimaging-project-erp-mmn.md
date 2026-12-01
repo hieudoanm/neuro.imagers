@@ -3,6 +3,7 @@ title: 'MMN: The Brain's Automatic Change Detector'
 description: 'Synthesize an auditory oddball paradigm and extract the mismatch negativity — deviants show ~2.7 units extra negativity at 150-250 ms while the N1 complex stays matched.'
 date: '2026-11-30'
 order: 21
+series: 'ERP'
 tags: [eeg, erp, mmn, auditory, deviance]
 ---
 

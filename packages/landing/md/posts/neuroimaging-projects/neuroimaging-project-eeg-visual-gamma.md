@@ -5,6 +5,7 @@ description:
   induced, not evoked, response.'
 date: '2026-11-30'
 order: 36
+series: 'EEG'
 tags: [eeg, gamma, vision, time-frequency]
 ---
 

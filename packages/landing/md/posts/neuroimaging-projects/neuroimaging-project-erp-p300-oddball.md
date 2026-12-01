@@ -6,6 +6,7 @@ description:
   hundreds of trials.'
 date: '2026-11-30'
 order: 12
+series: 'ERP'
 tags: [eeg, erp, p300, oddball, averaging]
 ---
 

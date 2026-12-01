@@ -11,6 +11,8 @@ export interface Post {
   description: string;
   date: string;
   order: number;
+  /** Series/modality grouping, e.g. 'EEG', 'fMRI' — empty when unset */
+  series: string;
   tags: string[];
   /** Rendered HTML body (front matter and leading H1 stripped) */
   html: string;
@@ -120,6 +122,7 @@ const readPost = (file: string): Post => {
     description: data.description || '',
     date: data.date || '',
     order: Number.isNaN(order) ? 0 : order,
+    series: data.series || '',
     tags: parseTags(data.tags),
     html,
     text: toPlainText(html),

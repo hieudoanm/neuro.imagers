@@ -4,6 +4,7 @@ description:
   'OLS regression of EOG out of frontal EEG cuts blink amplitude 81→21 µV.'
 date: '2026-11-30'
 order: 49
+series: 'EEG'
 tags: [eeg, eog, artifact, regression]
 ---
 

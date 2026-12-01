@@ -4,6 +4,7 @@ description:
   'Seed voxel correlation map: visual r=0.60 vs motor r=-0.06, 10x specificity.'
 date: '2026-11-30'
 order: 48
+series: 'fMRI'
 tags: [fmri, connectivity, seed-based, resting-state]
 ---
 
