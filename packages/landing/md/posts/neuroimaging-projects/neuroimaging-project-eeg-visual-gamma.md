@@ -36,7 +36,7 @@ fn goertzel(x: &[f64], fs: f64, f: f64) -> f64 {
 }
 fn band_power(x: &[f64], fs: f64, lo: f64, hi: f64) -> f64 {
     let mut p = 0.0; let mut f = lo;
-    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 1.0; }
+    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 0.5; }
     p
 }
 fn avg_eps(eps: &Vec<Vec<f64>>, n: usize) -> Vec<f64> {
@@ -84,8 +84,8 @@ for (name, stim) in [("blank", false), ("checkerboard", true)] {
 ```
 
 ```text
-blank: mean gamma power (30-80 Hz) = 0.10 over 14 windows
-checkerboard: mean gamma power (30-80 Hz) = 1.06 over 14 windows
+blank: mean gamma power (30-80 Hz) = 0.19 over 14 windows
+checkerboard: mean gamma power (30-80 Hz) = 2.18 over 14 windows
 ```
 
 ## Induced vs evoked — the key distinction

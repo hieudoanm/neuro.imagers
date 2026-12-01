@@ -34,7 +34,7 @@ fn goertzel(x: &[f64], fs: f64, f: f64) -> f64 {
 }
 fn band_power(x: &[f64], fs: f64, lo: f64, hi: f64) -> f64 {
     let mut p = 0.0; let mut f = lo;
-    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 1.0; }
+    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 0.5; }
     p
 }
 fn avg_eps(eps: &Vec<Vec<f64>>, n: usize) -> Vec<f64> {
@@ -77,8 +77,8 @@ for (name, n3) in [("N2-like", false), ("N3-like", true)] {
 ```
 
 ```text
-N2-like: mean slow-band power = 0.2, max window = 1.4 (58 windows)
-N3-like: mean slow-band power = 186.0, max window = 334.0 (58 windows)
+N2-like: mean slow-band power = 0.3, max window = 1.4 (58 windows)
+N3-like: mean slow-band power = 550.1, max window = 791.7 (58 windows)
 ```
 
 ## The detector is deliberately simple

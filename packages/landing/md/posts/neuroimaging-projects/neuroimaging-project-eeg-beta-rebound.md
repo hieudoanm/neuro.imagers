@@ -10,8 +10,6 @@ series: 'EEG'
 tags: [eeg, beta, motor, erd, ers]
 ---
 
-# Beta Rebound: The Post-Movement Surge
-
 # Beta rebound — ERD then ERS
 
 During a movement, sensorimotor beta power (15–25 Hz) _drops_ (event-related
@@ -40,7 +38,7 @@ fn goertzel(x: &[f64], fs: f64, f: f64) -> f64 {
 }
 fn band_power(x: &[f64], fs: f64, lo: f64, hi: f64) -> f64 {
     let mut p = 0.0; let mut f = lo;
-    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 1.0; }
+    while f <= hi { let a = goertzel(x, fs, f); p += a*a; f += 0.5; }
     p
 }
 let fs = 256.0f64;
@@ -74,9 +72,9 @@ for (name, t0) in [("baseline",1.5),("movement",2.5),("rebound",3.25)] {
 ```
 
 ```text
- baseline (1.50 s): beta power 0.23
- movement (2.50 s): beta power 0.04
-  rebound (3.25 s): beta power 0.38
+baseline (1.50 s): beta power 0.45
+ movement (2.50 s): beta power 0.09
+  rebound (3.25 s): beta power 0.77
 ```
 
 ## ERD/ERS as a push-pull system
