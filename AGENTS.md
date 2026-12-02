@@ -1,23 +1,37 @@
-# Agent guide
+# AGENTS.md — neuro.imagers
 
-## Product boundary
+Neuro Imagers — local-only neuroimaging tool (EEG, MEG, MRI) in Rust +
+Tauri + React/TypeScript.
 
-Neuro Imagers is local-only. Do not add an API server, PostgreSQL, Redis, Celery, cloud storage, authentication service, or remote telemetry. The frontend must communicate with Rust through Tauri commands.
+## Structure
 
-## Rust conventions
+- `crates/neuro-core` — modality-independent types and checksums
+- `crates/` — per-modality crates for EEG, MEG, and MRI parsing/science
+- `packages/desktop` — Tauri 2 app: `src/` strict TypeScript frontend,
+  `src-tauri/` narrow serializable commands
+- `packages/landing` — Next.js static-export site → GitHub Pages
+  (`basePath: "/neuro.imagers"`)
 
-- Keep modality-independent types and checksums in `crates/neuro-core`.
-- Keep EEG, MEG, and MRI parsing and scientific logic in their own crates.
-- Expose narrow, serializable operations from `packages/desktop/src-tauri`.
-- Preserve deterministic behavior, finite-sample validation, bounded reads, provenance, and checksums.
-- Never claim clinical findings.
+## Commands
 
-## Frontend conventions
+```bash
+cargo fmt --all -- --check && cargo test --workspace && cargo check --workspace
+cd packages/desktop && pnpm typecheck && pnpm build && pnpm tauri:build
+```
 
-- Strict TypeScript under `packages/desktop/src`.
-- Follow the 20-rule design guidance in `hieudoanm/notes/ai-unslop-design.md`: concrete labels, purposeful spacing, consistent controls, accessible states, tabular numeric data, and visible loading/error feedback.
-- Every asynchronous operation must expose loading and error states.
+## Conventions
 
-## Verification
+- **Product boundary:** local-only — no API server, PostgreSQL, Redis,
+  Celery, cloud storage, auth service, or remote telemetry. Frontend talks
+  to Rust through Tauri commands only. Never claim clinical findings.
+- Keep modality-independent types/checksums in `neuro-core`; modality logic
+  in its own crate; narrow serializable ops from `src-tauri`.
+- Deterministic behavior, finite-sample validation, bounded reads,
+  provenance, checksums.
+- Frontend: strict TypeScript; every async operation exposes loading and
+  error states; follow `hieudoanm/notes/ai-unslop-design.md`.
 
-Run `cargo fmt --all -- --check`, `cargo test --workspace`, `cargo check --workspace`, `pnpm typecheck`, `pnpm build`, and `pnpm tauri:build` when dependencies are available.
+## Validation
+
+`cargo fmt`/`test`/`check` workspace-wide; `pnpm typecheck` + `pnpm build`
+(+ `pnpm tauri:build` when deps available).

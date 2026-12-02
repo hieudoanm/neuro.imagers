@@ -1,8 +1,9 @@
 # AGENTS.md — packages/landing
 
 Next.js 16 (App Router) static-export landing page + Tailwind CSS v4 + DaisyUI
-5, deployed to GitHub Pages at `https://hieudoanm.github.io/neuro.imagers/` (project
-site — `basePath: "/neuro.imagers"`, `assetPrefix` likewise in production).
+5, deployed to GitHub Pages at `https://hieudoanm.github.io/neuro.imagers/`
+(project site — `basePath: "/neuro.imagers"`, `assetPrefix` likewise in
+production).
 
 ## Commands
 
@@ -22,8 +23,8 @@ pnpm run lint
   `CTA`, `Footer`, `SectionHead`, `Terminal`). These files are **byte-identical
   across all `hieudoanm/*/packages/landing` repos** — do not fork them; pass
   content via props instead.
-- `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI `neuro.imagers`
-  light theme.
+- `src/app/globals.css` — Tailwind v4 imports + the custom DaisyUI
+  `neuro.imagers` light theme.
 - `public/` — `favicon.ico`, `favicon.svg`, `logo.*`, `og.png`, `robots.txt`,
   `sitemap.xml`, `humans.txt`, served under `/neuro.imagers/` in production.
 
@@ -31,12 +32,17 @@ pnpm run lint
 
 - Keep `output: "export"` in `next.config.ts` — the site must build to static
   HTML in `out/`; no server features or API routes.
-- `basePath`/`assetPrefix` are `/neuro.imagers` in production builds; `next/link`
-  and metadata get it automatically, raw `<img src>` paths must include it (see
-  the `LOGO` constant in `layout.tsx`).
-- Theme is light-only via `data-theme="neuro.imagers"` on `<html>`; accent colours
-  differ per repo but every theme is light.
+- `basePath`/`assetPrefix` are `/neuro.imagers` in production builds;
+  `next/link` and metadata get it automatically, raw `<img src>` paths must
+  include it (see the `LOGO` constant in `layout.tsx`).
+- Theme is light-only via `data-theme="neuro.imagers"` on `<html>`; accent
+  colours differ per repo but every theme is light.
 - Fonts: Inter via `next/font`; mono stack for terminal/code only.
 - Design follows the "AI unslop" rules: no filler badges, monospace only for
   code/commands, real CLI output in demos.
-- Neuro Imagers is local-only — the landing page must not imply cloud processing.
+- Neuro Imagers is local-only — the landing page must not imply cloud
+  processing.
+
+## Validation
+
+`pnpm run lint` + `pnpm run build` (static export must produce `out/`).
