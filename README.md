@@ -75,8 +75,8 @@ crates/
                     MEG, and MRI files, generate synthetic EEG, export EDF,
                     convert DICOM to NIfTI — JSON output for scripting
 packages/desktop/   Tauri + React + TypeScript frontend
-packages/landing/   Static landing page (no build step)
-reference/          Imported source repositories retained for migration reference
+packages/landing/   Next.js marketing site (static export → out/)
+scripts/            install.sh / install-local.sh (release bundles or source build)
 ```
 
 ## Command line
@@ -87,6 +87,7 @@ cargo install --path crates/neuro-cli   # or: cargo run -p neuro-cli -- <cmd>
 neuro inspect-eeg recording.edf --pretty
 neuro validate-meg /path/to/meg/ds
 neuro convert-dicom scan.dcm -o volume.nii
+neuro mcp                              # MCP server over stdio (or --http)
 neuro --help                            # all subcommands
 ```
 
@@ -132,8 +133,9 @@ pnpm test:e2e
 
 ## Landing site
 
-The static marketing site lives in `packages/landing` (no build step,
-deployed to GitHub Pages): <https://hieudoanm.github.io/neuro.imagers/>
+The marketing site lives in `packages/landing` — a Next.js app built as a
+static export (`pnpm build` → `out/`) and deployed to GitHub Pages:
+<https://hieudoanm.github.io/neuro.imagers/>
 
 ## Contributing
 
