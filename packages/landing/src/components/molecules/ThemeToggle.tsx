@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'neuroimagers-theme';
-export const LIGHT_THEME = 'neuroimagers';
+export const LIGHT_THEME = 'neuroimagers-light';
 export const DARK_THEME = 'neuroimagers-dark';
 
 const toggleTheme = () => {
