@@ -10,6 +10,17 @@ core and Tauri frontend.
 Desktop bundles for macOS (`.dmg`/`.app.zip`), Linux (`.AppImage`/`.deb`/`.rpm`)
 and Windows (`.msi`/`.exe`) are in the assets below.
 
+CLI binaries (`neuro` — `inspect`, `validate`, `generate_eeg`, `mcp`):
+
+| Platform            | Asset                                   |
+| ------------------- | --------------------------------------- |
+| Linux x86_64        | `cli-neuro-x86_64-unknown-linux-gnu`    |
+| Linux ARM64         | `cli-neuro-aarch64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-neuro-aarch64-apple-darwin`        |
+| macOS Intel         | `cli-neuro-x86_64-apple-darwin`         |
+| Windows x86_64      | `cli-neuro-x86_64-pc-windows-msvc.exe`  |
+| Windows ARM64       | `cli-neuro-aarch64-pc-windows-msvc.exe` |
+
 ### Quick start
 
 ```sh
