@@ -99,8 +99,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  desktop-check:
-    name: Desktop check
+  desktop-tauri-quality:
+    name: Desktop Tauri - Quality
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -190,8 +190,8 @@ jobs:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v5.0.1
 
-  desktop-build:
-    name: Desktop build (${{ matrix.os }})
+  desktop-tauri-build:
+    name: Desktop Tauri - Build (${{ matrix.os }})
     needs:
       - desktop-check
     # Release bundles are only needed for the master-branch release job;
@@ -202,9 +202,11 @@ jobs:
       matrix:
         os:
           - macos-latest
-          - macos-15-intel
+          - macos-26-intel
           - ubuntu-latest
+          - ubuntu-26.04-arm
           - windows-latest
+          - windows-11-arm
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout
@@ -278,10 +280,39 @@ jobs:
         working-directory: packages/desktop
         run: pnpm exec tauri build --bundles deb,rpm,appimage
 
+      - name: Rename Linux bundles for release
+        if: runner.os == 'Linux'
+        working-directory: target/release/bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.os }}" in
+            ubuntu-26.04-arm) triple=aarch64-unknown-linux-gnu ;;
+            *) triple=x86_64-unknown-linux-gnu ;;
+          esac
+          shopt -s nullglob
+          for f in deb/*.deb; do mv "$f" "deb/desktop-neuro-${triple}.deb"; done
+          for f in rpm/*.rpm; do mv "$f" "rpm/desktop-neuro-${triple}.rpm"; done
+          for f in appimage/*.AppImage; do mv "$f" "appimage/desktop-neuro-${triple}.AppImage"; done
+
       - name: Build Windows bundles
         if: runner.os == 'Windows'
         working-directory: packages/desktop
         run: pnpm exec tauri build --bundles msi,nsis
+
+      - name: Rename Windows bundles for release
+        if: runner.os == 'Windows'
+        working-directory: target/release/bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.os }}" in
+            windows-11-arm) triple=aarch64-pc-windows-msvc ;;
+            *) triple=x86_64-pc-windows-msvc ;;
+          esac
+          shopt -s nullglob
+          for f in msi/*.msi; do mv "$f" "msi/desktop-neuro-${triple}.msi"; done
+          for f in nsis/*-setup.exe; do mv "$f" "nsis/desktop-neuro-${triple}-setup.exe"; done
 
       - name: Upload macOS artifacts
         if: runner.os == 'macOS'
@@ -320,7 +351,7 @@ jobs:
   release:
     name: Release
     needs:
-      - desktop-build
+      - desktop-tauri-build
       - cli-build
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
@@ -360,11 +391,26 @@ jobs:
           set -euo pipefail
           cd dist
           shopt -s nullglob globstar
-          for f in **/*.deb; do mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.deb; done
-          for f in **/*.rpm; do mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.rpm; done
-          for f in **/*.AppImage; do mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.AppImage; done
-          for f in **/*.msi; do mv "$f" desktop-neuro-x86_64-pc-windows-msvc.msi; done
-          for f in **/*-setup.exe; do mv "$f" desktop-neuro-x86_64-pc-windows-msvc-setup.exe; done
+          for f in **/*.deb; do
+            case "$(basename "$f")" in desktop-neuro-*) continue;; esac
+            mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.deb
+          done
+          for f in **/*.rpm; do
+            case "$(basename "$f")" in desktop-neuro-*) continue;; esac
+            mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.rpm
+          done
+          for f in **/*.AppImage; do
+            case "$(basename "$f")" in desktop-neuro-*) continue;; esac
+            mv "$f" desktop-neuro-x86_64-unknown-linux-gnu.AppImage
+          done
+          for f in **/*.msi; do
+            case "$(basename "$f")" in desktop-neuro-*) continue;; esac
+            mv "$f" desktop-neuro-x86_64-pc-windows-msvc.msi
+          done
+          for f in **/*-setup.exe; do
+            case "$(basename "$f")" in desktop-neuro-*) continue;; esac
+            mv "$f" desktop-neuro-x86_64-pc-windows-msvc-setup.exe
+          done
           ls -1
 
       - name: Delete existing latest release

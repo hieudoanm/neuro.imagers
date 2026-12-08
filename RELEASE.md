@@ -8,7 +8,8 @@ core and Tauri frontend.
 ### Download
 
 Desktop bundles for macOS (`.dmg`/`.app.zip`), Linux (`.AppImage`/`.deb`/`.rpm`)
-and Windows (`.msi`/`.exe`) are in the assets below.
+and Windows (`.msi`/`.exe`) are in the assets below, named
+`desktop-neuro-<target-triple>.<ext>` per platform/arch.
 
 CLI binaries (`neuro` — `inspect`, `validate`, `generate_eeg`, `mcp`):
 

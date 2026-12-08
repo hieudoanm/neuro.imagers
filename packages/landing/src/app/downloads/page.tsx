@@ -75,22 +75,7 @@ const CLI: DownloadCell[] = [
   },
 ];
 
-const DESKTOP: DownloadCell[] = [
-  {
-    name: 'macOS (Silicon)',
-    icon: PiAppleLogo,
-    desc: 'Apple Silicon Macs — M1 and later.',
-    assets: [
-      {
-        label: '.dmg',
-        href: `${RELEASES}/desktop-neuro-aarch64-apple-darwin.dmg`,
-      },
-      {
-        label: '.app.zip',
-        href: `${RELEASES}/desktop-neuro-aarch64-apple-darwin.app.zip`,
-      },
-    ],
-  },
+const DESKTOP_X64: DownloadCell[] = [
   {
     name: 'macOS (Intel)',
     icon: PiAppleLogo,
@@ -142,6 +127,58 @@ const DESKTOP: DownloadCell[] = [
   },
 ];
 
+const DESKTOP_ARM: DownloadCell[] = [
+  {
+    name: 'macOS (Apple Silicon)',
+    icon: PiAppleLogo,
+    desc: 'Apple Silicon Macs — M1 and later.',
+    assets: [
+      {
+        label: '.dmg',
+        href: `${RELEASES}/desktop-neuro-aarch64-apple-darwin.dmg`,
+      },
+      {
+        label: '.app.zip',
+        href: `${RELEASES}/desktop-neuro-aarch64-apple-darwin.app.zip`,
+      },
+    ],
+  },
+  {
+    name: 'Linux (ARM64)',
+    icon: PiLinuxLogo,
+    desc: 'ARM64 GNU/Linux distributions.',
+    assets: [
+      {
+        label: '.deb',
+        href: `${RELEASES}/desktop-neuro-aarch64-unknown-linux-gnu.deb`,
+      },
+      {
+        label: '.rpm',
+        href: `${RELEASES}/desktop-neuro-aarch64-unknown-linux-gnu.rpm`,
+      },
+      {
+        label: '.AppImage',
+        href: `${RELEASES}/desktop-neuro-aarch64-unknown-linux-gnu.AppImage`,
+      },
+    ],
+  },
+  {
+    name: 'Windows (ARM64)',
+    icon: PiWindowsLogo,
+    desc: 'Windows 11 on ARM.',
+    assets: [
+      {
+        label: 'MSI',
+        href: `${RELEASES}/desktop-neuro-aarch64-pc-windows-msvc.msi`,
+      },
+      {
+        label: 'Setup (.exe)',
+        href: `${RELEASES}/desktop-neuro-aarch64-pc-windows-msvc-setup.exe`,
+      },
+    ],
+  },
+];
+
 const MODELS: DownloadCell[] = [];
 
 const Downloads: FC = () => (
@@ -151,7 +188,18 @@ const Downloads: FC = () => (
     releaseUrl={RELEASE_PAGE}
     sections={[
       { icon: PiTerminal, title: 'CLI', cells: CLI, dropdown: true },
-      { icon: PiPackage, title: 'Desktop', cells: DESKTOP, dropdown: true },
+      {
+        icon: PiPackage,
+        title: 'Desktop (x86_64)',
+        cells: DESKTOP_X64,
+        dropdown: true,
+      },
+      {
+        icon: PiPackage,
+        title: 'Desktop (ARM)',
+        cells: DESKTOP_ARM,
+        dropdown: true,
+      },
       ...(MODELS.length > 0
         ? [{ icon: PiBrain, title: 'Models', cells: MODELS }]
         : []),
