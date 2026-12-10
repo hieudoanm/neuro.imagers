@@ -193,7 +193,7 @@ jobs:
   desktop-tauri-build:
     name: Desktop Tauri - Build (${{ matrix.os }})
     needs:
-      - desktop-check
+      - desktop-tauri-quality
     # Release bundles are only needed for the master-branch release job;
     # PRs are covered by the `desktop-check` job.
     if: github.event_name != 'pull_request'
