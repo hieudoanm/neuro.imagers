@@ -21,7 +21,7 @@ serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 tauri = { version = "=2.13.0", features = [] }
 thiserror = "=2.0.21"
-chrono = { version = "=0.4.45", features = ["serde"] }
+chrono = { version = "=0.4.46", features = ["serde"] }
 uuid = { version = "=1.29.3", features = ["v4"] }
 
 # Newer clippy (rust 1.99) flags pre-existing style patterns; keep -D warnings green.
